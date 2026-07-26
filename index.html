@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17120E">
+<title>Settings Book — laser reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --char:#17120E;
+  --soot:#211A14;
+  --soot-2:#2A211A;
+  --ash:#3A2E24;
+  --birch:#F2E7D5;
+  --kraft:#A99178;
+  --plasma:#C77DFF;
+  --plasma-dim:#6E4A8C;
+  --ember:#FF7A3D;
+  --jade:#5FD3A6;
+  --rust:#D9534F;
+
+  --display:'IBM Plex Sans Condensed',ui-sans-serif,system-ui,sans-serif;
+  --body:'IBM Plex Sans',ui-sans-serif,system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+
+  --r:4px;
+  --pad:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--char);
+  color:var(--birch);
+  font-family:var(--body);
+  font-size:15px;
+  line-height:1.5;
+  -webkit-text-size-adjust:100%;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--plasma);outline-offset:2px}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:40;
+  background:linear-gradient(var(--char) 70%, rgba(23,18,14,.92));
+  border-bottom:1px solid var(--ash);
+  backdrop-filter:blur(8px);
+}
+.bar{
+  display:flex;align-items:center;gap:12px;
+  padding:12px var(--pad) 10px;
+  max-width:1180px;margin:0 auto;
+}
+.mark{width:26px;height:26px;flex:none;display:block}
+.wordmark{
+  font-family:var(--display);font-weight:700;
+  text-transform:uppercase;letter-spacing:.10em;
+  font-size:16px;line-height:1;
+}
+.wordmark small{
+  display:block;font-family:var(--mono);font-weight:400;
+  text-transform:none;letter-spacing:0;
+  font-size:10px;color:var(--kraft);margin-top:3px;
+}
+.machine-zone{margin-left:auto;display:flex;align-items:center;gap:6px;flex:none}
+.machine-zone select{
+  width:auto;min-width:112px;padding:7px 9px;font-family:var(--display);
+  font-weight:600;font-size:13px;letter-spacing:.04em;
+}
+@media (max-width:520px){
+  .machine-zone select{min-width:0;max-width:118px}
+  .wordmark{font-size:14px}
+}
+.src-row{display:grid;grid-template-columns:1fr 68px 96px 30px;gap:8px;margin-bottom:8px;align-items:center}
+.src-row button{background:none;border:0;color:var(--kraft);cursor:pointer;font-size:19px;line-height:1}
+.src-row button:hover{color:var(--rust)}
+.src-badge{
+  display:inline-block;font-family:var(--display);font-size:9px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--plasma);
+  border:1px solid var(--plasma-dim);border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:2px;
+}
+
+nav{
+  display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;
+  padding:0 var(--pad);max-width:1180px;margin:0 auto;
+}
+nav::-webkit-scrollbar{display:none}
+nav button{
+  background:none;border:0;border-bottom:2px solid transparent;
+  padding:9px 12px;cursor:pointer;white-space:nowrap;
+  font-family:var(--display);font-weight:600;font-size:13px;
+  letter-spacing:.10em;text-transform:uppercase;color:var(--kraft);
+}
+nav button:hover{color:var(--birch)}
+nav button[aria-selected="true"]{color:var(--birch);border-bottom-color:var(--plasma)}
+
+/* ---------- layout ---------- */
+main{max-width:1180px;margin:0 auto;padding:20px var(--pad) 64px}
+.view{display:none}
+.view.on{display:block}
+.eyebrow{
+  font-family:var(--display);font-size:11px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--kraft);
+  margin:0 0 10px;
+}
+h2{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.01em;margin:0 0 4px}
+.sub{color:var(--kraft);font-size:13px;margin:0 0 18px;max-width:62ch}
+
+/* ---------- controls ---------- */
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{
+  font-family:var(--display);font-size:10px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--kraft);
+}
+input,select,textarea{
+  background:var(--soot);border:1px solid var(--ash);border-radius:var(--r);
+  padding:8px 10px;font-family:var(--mono);font-size:14px;width:100%;
+}
+textarea{font-family:var(--body);resize:vertical;min-height:60px}
+input::placeholder,textarea::placeholder{color:#6A5849}
+.btn{
+  background:var(--plasma);color:#1A0F24;border:0;border-radius:var(--r);
+  padding:9px 15px;cursor:pointer;
+  font-family:var(--display);font-weight:700;font-size:13px;
+  letter-spacing:.08em;text-transform:uppercase;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:none;color:var(--birch);border:1px solid var(--ash)}
+.btn.ghost:hover{border-color:var(--plasma);color:var(--plasma);filter:none}
+.btn.sm{padding:6px 10px;font-size:11px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px}
+.chip{
+  background:none;border:1px solid var(--ash);border-radius:99px;
+  padding:5px 12px;cursor:pointer;
+  font-family:var(--display);font-size:11px;font-weight:600;
+  letter-spacing:.10em;text-transform:uppercase;color:var(--kraft);
+}
+.chip[aria-pressed="true"]{background:var(--birch);color:var(--char);border-color:var(--birch)}
+
+/* ---------- profile cards ---------- */
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(268px,1fr))}
+.card{
+  background:var(--soot);border:1px solid var(--ash);border-radius:var(--r);
+  border-left:3px solid var(--ash);
+  padding:13px 14px;cursor:pointer;text-align:left;width:100%;
+  display:block;transition:border-color .12s ease,transform .12s ease;
+}
+.card:hover{border-color:var(--plasma-dim);border-left-color:var(--plasma);transform:translateY(-1px)}
+.card[data-rating="verified"]{border-left-color:var(--jade)}
+.card[data-rating="marginal"]{border-left-color:var(--ember)}
+.card[data-rating="fail"]{border-left-color:var(--rust)}
+.card[data-rating="untested"]{border-left-color:var(--ash)}
+.card[data-rating="reference"]{border-left-color:var(--plasma-dim)}
+.badge.reference{background:rgba(199,125,255,.13);color:var(--plasma)}
+.imp-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11.5px;margin:4px 0 2px}
+.imp-table th{
+  text-align:left;font-family:var(--display);font-size:9px;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--kraft);
+  padding:5px 7px 5px 0;border-bottom:1px solid var(--ash);
+}
+.imp-table td{padding:5px 7px 5px 0;border-bottom:1px solid var(--soot-2);color:var(--birch)}
+.imp-scroll{max-height:230px;overflow-y:auto;border:1px solid var(--ash);border-radius:var(--r);padding:0 12px}
+.card-top{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
+.card-mat{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.01em}
+.card-th{font-family:var(--mono);font-size:12px;color:var(--kraft);margin-left:auto;flex:none}
+.card-op{
+  font-family:var(--display);font-size:10px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--kraft);margin-bottom:11px;
+}
+.readout{display:flex;gap:14px;flex-wrap:wrap}
+.stat{min-width:44px}
+.stat .v{font-family:var(--mono);font-weight:600;font-size:19px;line-height:1.05;font-variant-numeric:tabular-nums}
+.stat .k{font-family:var(--display);font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--kraft);margin-top:3px}
+.undialed{font-family:var(--mono);font-size:13px;color:var(--kraft);padding:6px 0}
+.undialed b{color:var(--ember);font-weight:500}
+
+/* ---------- test grid ---------- */
+.split{display:grid;gap:20px;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start}
+@media (max-width:800px){.split{grid-template-columns:1fr}}
+.panel{background:var(--soot);border:1px solid var(--ash);border-radius:var(--r);padding:15px}
+.panel h3{
+  font-family:var(--display);font-size:12px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--kraft);
+  margin:0 0 12px;
+}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.preview-wrap{background:#0F0B08;border:1px solid var(--ash);border-radius:var(--r);padding:16px;overflow:auto}
+.preview-wrap svg{display:block;width:100%;height:auto;max-height:66vh;margin:0 auto}
+.note{
+  font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--kraft);
+  border-left:2px solid var(--plasma-dim);padding-left:11px;margin:14px 0 0;
+}
+
+/* ---------- log ---------- */
+.entry{
+  display:flex;gap:14px;align-items:baseline;
+  border-bottom:1px solid var(--ash);padding:11px 2px;
+}
+.entry .when{font-family:var(--mono);font-size:12px;color:var(--kraft);flex:none;width:88px}
+.entry .what{flex:1;min-width:0}
+.entry .what b{font-family:var(--display);font-weight:600;font-size:15px}
+.entry .nums{font-family:var(--mono);font-size:12px;color:var(--kraft)}
+.badge{
+  font-family:var(--display);font-size:10px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border-radius:99px;flex:none;
+}
+.badge.verified{background:rgba(95,211,166,.15);color:var(--jade)}
+.badge.marginal{background:rgba(255,122,61,.15);color:var(--ember)}
+.badge.fail{background:rgba(217,83,79,.15);color:var(--rust)}
+.badge.untested{background:var(--soot-2);color:var(--kraft)}
+
+/* ---------- empty ---------- */
+.empty{
+  border:1px dashed var(--ash);border-radius:var(--r);
+  padding:32px 20px;text-align:center;color:var(--kraft);
+}
+.empty p{margin:0 0 14px;font-size:14px}
+
+/* ---------- sheet ---------- */
+.scrim{
+  position:fixed;inset:0;background:rgba(10,7,5,.72);z-index:50;
+  display:none;align-items:flex-end;justify-content:center;
+}
+.scrim.on{display:flex}
+.sheet{
+  background:var(--soot);border:1px solid var(--ash);
+  border-radius:10px 10px 0 0;width:100%;max-width:640px;
+  max-height:92vh;overflow-y:auto;padding:18px var(--pad) 28px;
+  animation:rise .18s ease-out;
+}
+@keyframes rise{from{transform:translateY(14px);opacity:.5}to{transform:none;opacity:1}}
+@media (min-width:700px){
+  .scrim{align-items:center}
+  .sheet{border-radius:8px;max-height:88vh}
+}
+.sheet-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sheet-head h3{font-family:var(--display);font-weight:700;font-size:19px;margin:0}
+.x{margin-left:auto;background:none;border:0;color:var(--kraft);font-size:24px;line-height:1;cursor:pointer;padding:0 4px}
+.x:hover{color:var(--birch)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid .wide{grid-column:1/-1}
+@media (max-width:520px){.form-grid{grid-template-columns:1fr}.form-grid .half{grid-column:auto}}
+.sheet-actions{display:flex;gap:10px;margin-top:20px;align-items:center}
+.sheet-actions .del{margin-left:auto;background:none;border:0;color:var(--kraft);font-size:12px;cursor:pointer;text-decoration:underline}
+.sheet-actions .del:hover{color:var(--rust)}
+
+/* ---------- misc ---------- */
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
+  background:var(--birch);color:var(--char);padding:10px 16px;border-radius:var(--r);
+  font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.06em;
+  text-transform:uppercase;z-index:80;opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.toast.on{opacity:1}
+.drift{width:100%;height:120px;display:block}
+.foot{
+  margin-top:34px;padding-top:16px;border-top:1px solid var(--ash);
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+}
+.foot span{font-family:var(--mono);font-size:11px;color:var(--kraft);margin-right:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  header,nav,.chips,.foot,.btn{display:none!important}
+  body{background:#fff;color:#000}
+  .card,.panel{border-color:#999;background:#fff;color:#000}
+  .stat .v,.card-mat{color:#000}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <svg class="mark" viewBox="0 0 16 16" aria-hidden="true">
+      <g>
+        <rect x="0" y="0" width="3.4" height="3.4" fill="#C77DFF" opacity=".25"/>
+        <rect x="4.2" y="0" width="3.4" height="3.4" fill="#C77DFF" opacity=".45"/>
+        <rect x="8.4" y="0" width="3.4" height="3.4" fill="#C77DFF" opacity=".7"/>
+        <rect x="12.6" y="0" width="3.4" height="3.4" fill="#C77DFF"/>
+        <rect x="0" y="4.2" width="3.4" height="3.4" fill="#C77DFF" opacity=".18"/>
+        <rect x="4.2" y="4.2" width="3.4" height="3.4" fill="#C77DFF" opacity=".35"/>
+        <rect x="8.4" y="4.2" width="3.4" height="3.4" fill="#C77DFF" opacity=".55"/>
+        <rect x="12.6" y="4.2" width="3.4" height="3.4" fill="#C77DFF" opacity=".8"/>
+        <rect x="0" y="8.4" width="3.4" height="3.4" fill="#FF7A3D" opacity=".14"/>
+        <rect x="4.2" y="8.4" width="3.4" height="3.4" fill="#FF7A3D" opacity=".28"/>
+        <rect x="8.4" y="8.4" width="3.4" height="3.4" fill="#FF7A3D" opacity=".45"/>
+        <rect x="12.6" y="8.4" width="3.4" height="3.4" fill="#FF7A3D" opacity=".65"/>
+        <rect x="0" y="12.6" width="3.4" height="3.4" fill="#A99178" opacity=".2"/>
+        <rect x="4.2" y="12.6" width="3.4" height="3.4" fill="#A99178" opacity=".3"/>
+        <rect x="8.4" y="12.6" width="3.4" height="3.4" fill="#A99178" opacity=".4"/>
+        <rect x="12.6" y="12.6" width="3.4" height="3.4" fill="#A99178" opacity=".5"/>
+      </g>
+    </svg>
+    <div class="wordmark">Settings Book<small id="machine-line">—</small></div>
+    <div class="machine-zone">
+      <select id="machine-select" aria-label="Active machine"></select>
+      <button class="btn ghost sm" id="machine-btn">Machine</button>
+    </div>
+  </div>
+  <nav role="tablist">
+    <button role="tab" data-view="materials" aria-selected="true">Materials</button>
+    <button role="tab" data-view="grid" aria-selected="false">Test grid</button>
+    <button role="tab" data-view="log" aria-selected="false">Run log</button>
+    <button role="tab" data-view="scale" aria-selected="false">Scale a setting</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ MATERIALS ============ -->
+  <section class="view on" id="view-materials">
+    <p class="eyebrow">Reference</p>
+    <h2>What worked, on this machine</h2>
+    <p class="sub">Every entry is something you ran and judged, stored in xTool Studio&rsquo;s own field names so you can read it straight across into the parameter panel.</p>
+
+    <div class="row" style="margin-bottom:4px">
+      <div class="field" style="flex:1;min-width:180px">
+        <label for="search">Search</label>
+        <input id="search" type="search" placeholder="birch, acrylic, leather…" autocomplete="off">
+      </div>
+      <button class="btn" id="add-profile">Add material</button>
+      <button class="btn ghost" id="studio-btn">Import from Studio</button>
+      <input type="file" id="studio-file" accept="application/json" hidden>
+    </div>
+
+    <div class="chips" id="op-filter">
+      <button class="chip" data-op="all" aria-pressed="true">All</button>
+      <button class="chip" data-op="Cut" aria-pressed="false">Cut</button>
+      <button class="chip" data-op="Vector" aria-pressed="false">Vector</button>
+      <button class="chip" data-op="Fill" aria-pressed="false">Fill</button>
+      <button class="chip" data-op="undialed" aria-pressed="false">Not dialed in</button>
+      <button class="chip" data-op="reference" aria-pressed="false">Unproven</button>
+      <span style="flex:1"></span>
+      <button class="chip" id="all-machines" aria-pressed="false">All machines</button>
+    </div>
+
+    <div class="grid" id="profile-grid"></div>
+
+    <div class="foot">
+      <span id="count-line"></span>
+      <button class="btn ghost sm" id="export">Export backup</button>
+      <button class="btn ghost sm" id="import-btn">Import backup</button>
+      <input type="file" id="import-file" accept="application/json" hidden>
+      <button class="btn ghost sm" onclick="window.print()">Print sheet</button>
+    </div>
+  </section>
+
+  <!-- ============ TEST GRID ============ -->
+  <section class="view" id="view-grid">
+    <p class="eyebrow">Calibration</p>
+    <h2>Burn a matrix, pick the winner</h2>
+    <p class="sub">Power climbs down the rows, speed climbs across the columns. Download the SVG, run it on scrap, then save the cell that cut clean or engraved evenly.</p>
+
+    <div class="split">
+      <div class="panel">
+        <h3>Matrix</h3>
+        <div class="field" style="margin-bottom:12px">
+          <label for="g-source">Laser source</label>
+          <select id="g-source"></select>
+        </div>
+        <div class="chips" id="g-presets" style="margin:0 0 14px"></div>
+        <div class="pair">
+          <div class="field"><label for="g-pmin">Power min %</label><input id="g-pmin" type="number" value="30" min="1" max="100"></div>
+          <div class="field"><label for="g-pmax">Power max %</label><input id="g-pmax" type="number" value="90" min="1" max="100"></div>
+        </div>
+        <div class="pair">
+          <div class="field"><label for="g-smin">Speed min</label><input id="g-smin" type="number" value="10" min="1"></div>
+          <div class="field"><label for="g-smax">Speed max</label><input id="g-smax" type="number" value="40" min="1"></div>
+        </div>
+        <div class="pair">
+          <div class="field"><label for="g-rows">Power steps</label><input id="g-rows" type="number" value="5" min="2" max="12"></div>
+          <div class="field"><label for="g-cols">Speed steps</label><input id="g-cols" type="number" value="5" min="2" max="12"></div>
+        </div>
+        <div class="pair">
+          <div class="field"><label for="g-cell">Cell size mm</label><input id="g-cell" type="number" value="10" min="3" max="40"></div>
+          <div class="field"><label for="g-gap">Gap mm</label><input id="g-gap" type="number" value="4" min="1" max="20"></div>
+        </div>
+        <div class="field" style="margin-bottom:12px">
+          <label for="g-mode">Cell shape</label>
+          <select id="g-mode">
+            <option value="fill">Filled square — engrave test</option>
+            <option value="outline">Outline square — cut test</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:14px">
+          <label for="g-title">Sheet label</label>
+          <input id="g-title" type="text" value="3mm birch ply" style="font-family:var(--body)">
+        </div>
+        <div class="row">
+          <button class="btn" id="g-download">Download SVG</button>
+          <button class="btn ghost" id="g-save">Save a cell</button>
+        </div>
+        <p class="note">Some laser software drops SVG text on import. If the labels vanish, run it anyway — the top-left cell is always the slowest speed at the lowest power, and the on-screen matrix is your key.</p>
+      </div>
+
+      <div class="preview-wrap" id="g-preview"></div>
+    </div>
+  </section>
+
+  <!-- ============ LOG ============ -->
+  <section class="view" id="view-log">
+    <p class="eyebrow">History</p>
+    <h2>Run log</h2>
+    <p class="sub">Log the jobs that mattered. Over time this tells you whether you're compensating for a tired tube or a dirty lens — the same material needing more power at higher hours is the tell.</p>
+
+    <div class="row" style="margin-bottom:20px">
+      <button class="btn" id="add-run">Log a run</button>
+      <div class="field" style="min-width:200px">
+        <label for="drift-pick">Power drift for</label>
+        <select id="drift-pick"></select>
+      </div>
+    </div>
+
+    <div class="panel" id="drift-panel" style="margin-bottom:22px">
+      <h3>Power vs tube hours</h3>
+      <div id="drift-body"></div>
+    </div>
+
+    <div id="log-list"></div>
+  </section>
+
+  <!-- ============ SCALE ============ -->
+  <section class="view" id="view-scale">
+    <p class="eyebrow">Estimator</p>
+    <h2>Scale a setting you trust</h2>
+    <p class="sub">Arithmetic, not physics. This takes a profile that works and moves it toward a new thickness or a higher tube-hour reading. Treat the result as the centre of your next test grid, never as a finished setting.</p>
+
+    <div class="split">
+      <div class="panel">
+        <h3>Inputs</h3>
+        <div class="field" style="margin-bottom:12px">
+          <label for="s-profile">Start from</label>
+          <select id="s-profile"></select>
+        </div>
+        <div class="pair">
+          <div class="field"><label for="s-thick">New thickness mm</label><input id="s-thick" type="number" step="0.1" value="6"></div>
+          <div class="field"><label for="s-hours">Tube hours now</label><input id="s-hours" type="number" value="0"></div>
+        </div>
+        <div class="field" style="margin-bottom:4px">
+          <label for="s-derate">Power loss per 100 h (%)</label>
+          <input id="s-derate" type="number" step="0.5" value="0">
+        </div>
+        <p class="note">Leave the derate at 0 until your run log shows real falloff. Guessing a number here just moves the guess somewhere less visible.</p>
+      </div>
+      <div class="panel" id="s-out"></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="scrim" id="scrim"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   Settings Book — laser reference
+   Single file, no dependencies. Data stays on this device.
+   ============================================================ */
+(function(){
+"use strict";
+
+const KEY = 'lasersettings:v2';
+const KEY_V1 = 'lasersettings:v1';
+const $  = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const num = v => (v===''||v===null||v===undefined||isNaN(parseFloat(v))) ? null : parseFloat(v);
+
+/* ---------- storage: Claude preview uses window.storage, a hosted
+     copy falls back to localStorage. Same data shape either way. ---------- */
+async function readKey(k){
+  if (window.storage && window.storage.get){
+    const r = await window.storage.get(k, false);
+    return r && r.value ? JSON.parse(r.value) : null;
+  }
+  const v = localStorage.getItem(k);
+  return v ? JSON.parse(v) : null;
+}
+async function loadState(){
+  try{ return await readKey(KEY); }catch(e){ }
+  return null;
+}
+async function loadLegacy(){
+  try{ return await readKey(KEY_V1); }catch(e){ return null; }
+}
+let saveTimer = null;
+function persist(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    const blob = JSON.stringify(state);
+    try{
+      if (window.storage && window.storage.set){ await window.storage.set(KEY, blob, false); }
+      else { localStorage.setItem(KEY, blob); }
+    }catch(e){ toast('Save failed — export a backup'); }
+  }, 120);
+}
+
+/* ============================================================
+   MODEL
+   Laser classes drive sensible starting ranges. Nothing here is a
+   setting — it is the window a test grid should search inside.
+   ============================================================ */
+const MODULES = { co2:'Laser', diode:'Laser', ir:'IR Laser', mopa:'IR Laser', uv:'UV Laser' };
+const MODES = ['Lifting Platform Process','Flat Process','Rotary Process','Conveyor Process'];
+const CLASSES = {
+  co2: { label:'CO2', types:['Cut','Vector Engraving','Fill Engraving'], ranges:{
+    'Cut':{p:[40,95],s:[5,30]}, 'Vector Engraving':{p:[8,35],s:[60,250]}, 'Fill Engraving':{p:[12,60],s:[200,900]} } },
+  diode: { label:'Diode', types:['Cut','Vector Engraving','Fill Engraving'], ranges:{
+    'Cut':{p:[70,100],s:[1,12]}, 'Vector Engraving':{p:[15,50],s:[20,120]}, 'Fill Engraving':{p:[20,80],s:[80,400]} } },
+  ir: { label:'IR', types:['Vector Engraving','Fill Engraving','Deep Engraving'], ranges:{
+    'Vector Engraving':{p:[25,90],s:[300,3000]}, 'Fill Engraving':{p:[50,100],s:[100,1200]}, 'Deep Engraving':{p:[70,100],s:[50,600]} } },
+  mopa: { label:'MOPA', types:['Vector Engraving','Fill Engraving','Deep Engraving'], ranges:{
+    'Vector Engraving':{p:[20,90],s:[500,6000]}, 'Fill Engraving':{p:[30,100],s:[200,2000]}, 'Deep Engraving':{p:[70,100],s:[100,800]} } },
+  uv: { label:'UV', types:['Vector Engraving','Fill Engraving'], ranges:{
+    'Vector Engraving':{p:[10,60],s:[200,2000]}, 'Fill Engraving':{p:[30,90],s:[100,900]} } }
+};
+const isCut = t => /cut/i.test(t || '');
+
+function seed(){
+  const p3 = { id:'m-p3', name:'xTool P3', model:'P3', unit:'mm/s', bedW:915, bedH:458, hours:0, tubeLife:10000,
+               sources:[{ name:'CO2', watts:80, cls:'co2' }] };
+  const f2 = { id:'m-f2', name:'xTool F2', model:'F2', unit:'mm/s', bedW:115, bedH:115, hours:0, tubeLife:null,
+               sources:[{ name:'Diode', watts:15, cls:'diode' }, { name:'IR', watts:5, cls:'ir' }] };
+  const mk = (m, src, cls, material, thickness, type) => ({
+    id: uid(), machineId:m, source:src, preset:'', material, thickness, type,
+    module: MODULES[cls], mode: 'Lifting Platform Process',
+    power:null, speed:null, passes:1, focus:null, air:'', freq:null, cautions:'',
+    rating:'untested', hours:null, notes:'', updated:null
+  });
+  return {
+    machines: [p3, f2],
+    activeId: 'm-p3',
+    profiles: [
+      mk('m-p3','CO2','co2','Birch plywood',3,'Cut'),
+      mk('m-p3','CO2','co2','Birch plywood',3,'Fill Engraving'),
+      mk('m-p3','CO2','co2','Basswood',6,'Cut'),
+      mk('m-p3','CO2','co2','Pine Ponderosa plywood',12,'Cut'),
+      mk('m-p3','CO2','co2','Cast acrylic',3,'Cut'),
+      mk('m-p3','CO2','co2','Cast acrylic',3,'Fill Engraving'),
+      mk('m-p3','CO2','co2','Veg-tan leather',2,'Fill Engraving'),
+      mk('m-p3','CO2','co2','Slate coaster',null,'Fill Engraving'),
+      mk('m-f2','IR','ir','Stainless steel',null,'Fill Engraving'),
+      mk('m-f2','IR','ir','Anodized aluminium',null,'Fill Engraving'),
+      mk('m-f2','IR','ir','Brass tag',null,'Vector Engraving'),
+      mk('m-f2','Diode','diode','Basswood',3,'Cut')
+    ],
+    runs: []
+  };
+}
+let state = seed();
+let filter = { q:'', op:'all', allMachines:false };
+
+function machine(){ return state.machines.find(m => m.id === state.activeId) || state.machines[0]; }
+function sourceOf(p){
+  const m = state.machines.find(x => x.id === p.machineId);
+  return m ? (m.sources.find(s => s.name === p.source) || m.sources[0]) : null;
+}
+function clsOf(p){ const s = sourceOf(p); return s ? CLASSES[s.cls] : CLASSES.co2; }
+function unit(){ return machine().unit; }
+
+/* ---------- toast ---------- */
+let toastTimer;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('on'), 2200);
+}
+
+/* ---------- sheet ---------- */
+function openSheet(html){
+  $('#sheet').innerHTML = html;
+  $('#scrim').classList.add('on');
+  const f = $('#sheet').querySelector('input,select,textarea');
+  if (f) setTimeout(()=>f.focus(), 40);
+}
+function closeSheet(){ $('#scrim').classList.remove('on'); $('#sheet').innerHTML=''; }
+$('#scrim').addEventListener('click', e => { if (e.target.id === 'scrim') closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+function f(lbl, input, wide){
+  return '<div class="field' + (wide ? ' wide' : '') + '"><label>' + lbl + '</label>' + input + '</div>';
+}
+const opt = (v, list) => list.map(o => '<option value="' + esc(o) + '"' + (String(v)===String(o)?' selected':'') + '>' + esc(o) + '</option>').join('');
+
+/* ---------- tabs ---------- */
+$$('nav button').forEach(b => b.addEventListener('click', () => {
+  $$('nav button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+  $$('.view').forEach(v => v.classList.toggle('on', v.id === 'view-' + b.dataset.view));
+  if (b.dataset.view === 'grid')  { renderGridSource(); drawGrid(); }
+  if (b.dataset.view === 'log')   renderLog();
+  if (b.dataset.view === 'scale') renderScaleInputs();
+}));
+
+/* ============================================================
+   MACHINES
+   ============================================================ */
+function renderMachine(){
+  const m = machine();
+  const sel = $('#machine-select');
+  sel.innerHTML = state.machines.map(x => '<option value="' + x.id + '"' + (x.id===m.id?' selected':'') + '>' + esc(x.name) + '</option>').join('');
+  const srcs = m.sources.map(s => s.watts + ' W ' + (CLASSES[s.cls] ? CLASSES[s.cls].label : s.cls)).join(' + ');
+  const life = m.tubeLife ? ' · ' + m.hours.toLocaleString() + ' h (' + Math.round(m.hours / m.tubeLife * 100) + '% of tube)' : '';
+  $('#machine-line').textContent = srcs + ' · ' + m.bedW + '\u00D7' + m.bedH + ' mm' + life;
+}
+$('#machine-select').addEventListener('change', e => {
+  state.activeId = e.target.value;
+  persist(); renderMachine(); renderProfiles(); renderGridSource(); drawGrid(); renderScaleInputs();
+});
+
+function srcRow(s){
+  s = s || { name:'', watts:'', cls:'co2' };
+  return '<div class="src-row">' +
+    '<input class="s-name" value="' + esc(s.name) + '" placeholder="Source name" style="font-family:var(--body)">' +
+    '<input class="s-watts" type="number" value="' + (s.watts||'') + '" placeholder="W">' +
+    '<select class="s-cls">' + opt(s.cls, Object.keys(CLASSES)) + '</select>' +
+    '<button type="button" class="s-del" title="Remove">&times;</button></div>';
+}
+$('#machine-btn').addEventListener('click', () => {
+  const m = machine();
+  openSheet(
+    '<div class="sheet-head"><h3>' + esc(m.name) + '</h3><button class="x" id="m-close">&times;</button></div>' +
+    '<div class="form-grid">' +
+      f('Name', '<input id="m-name" value="' + esc(m.name) + '" style="font-family:var(--body)">') +
+      f('Model code in Studio', '<input id="m-model" value="' + esc(m.model || '') + '" style="font-family:var(--body)" placeholder="P3">') +
+      f('Bed width mm', '<input id="m-bedw" type="number" value="' + m.bedW + '">') +
+      f('Bed height mm', '<input id="m-bedh" type="number" value="' + m.bedH + '">') +
+      f('Speed unit', '<select id="m-unit">' + opt(m.unit, ['mm/s','mm/min']) + '</select>') +
+      f('Hours run', '<input id="m-hours" type="number" value="' + m.hours + '">') +
+      f('Rated tube life h', '<input id="m-life" type="number" value="' + (m.tubeLife||'') + '" placeholder="blank for diode / fiber">', true) +
+    '</div>' +
+    '<h3 style="font-family:var(--display);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--kraft);margin:20px 0 10px">Laser sources</h3>' +
+    '<div id="m-sources">' + m.sources.map(srcRow).join('') + '</div>' +
+    '<button class="btn ghost sm" id="m-addsrc">Add source</button>' +
+    '<p class="note">Tube life only applies to a glass CO2 tube. Leave it blank on diode, fiber, or UV sources — they degrade differently and the drift chart will still work.</p>' +
+    '<div class="sheet-actions"><button class="btn" id="m-save">Save</button>' +
+    '<button class="btn ghost" id="m-new">Add machine</button>' +
+    (state.machines.length > 1 ? '<button class="del" id="m-del">Delete machine</button>' : '') + '</div>'
+  );
+  $('#m-close').onclick = closeSheet;
+  $('#m-addsrc').onclick = () => { $('#m-sources').insertAdjacentHTML('beforeend', srcRow()); bindDel(); };
+  function bindDel(){
+    $$('#m-sources .s-del').forEach(b => b.onclick = () => {
+      if ($$('#m-sources .src-row').length > 1) b.closest('.src-row').remove();
+      else toast('A machine needs at least one source');
+    });
+  }
+  bindDel();
+  function collect(){
+    return $$('#m-sources .src-row').map(r => ({
+      name: r.querySelector('.s-name').value.trim() || 'Laser',
+      watts: num(r.querySelector('.s-watts').value) || 0,
+      cls: r.querySelector('.s-cls').value
+    }));
+  }
+  $('#m-save').onclick = () => {
+    Object.assign(m, {
+      name: $('#m-name').value.trim() || 'Machine',
+      model: $('#m-model').value.trim(),
+      bedW: num($('#m-bedw').value) || 300, bedH: num($('#m-bedh').value) || 300,
+      unit: $('#m-unit').value, hours: num($('#m-hours').value) || 0,
+      tubeLife: num($('#m-life').value), sources: collect()
+    });
+    persist(); closeSheet(); renderMachine(); renderProfiles(); renderGridSource(); drawGrid();
+    toast('Machine saved');
+  };
+  $('#m-new').onclick = () => {
+    const nm = { id:uid(), name:'New machine', unit:'mm/s', bedW:300, bedH:300, hours:0, tubeLife:null,
+                 sources:[{ name:'Laser', watts:20, cls:'diode' }] };
+    state.machines.push(nm); state.activeId = nm.id;
+    persist(); closeSheet(); renderMachine(); renderProfiles(); toast('Machine added — open it to set it up');
+  };
+  if ($('#m-del')) $('#m-del').onclick = () => {
+    const n = state.profiles.filter(p => p.machineId === m.id).length;
+    if (!confirm('Delete ' + m.name + ' and its ' + n + ' saved settings?')) return;
+    state.profiles = state.profiles.filter(p => p.machineId !== m.id);
+    state.machines = state.machines.filter(x => x.id !== m.id);
+    state.activeId = state.machines[0].id;
+    persist(); closeSheet(); renderMachine(); renderProfiles(); toast('Machine deleted');
+  };
+});
+
+/* ============================================================
+   MATERIALS
+   ============================================================ */
+function dialed(p){ return p.power !== null && p.speed !== null; }
+function label(p){ return p.material + (p.thickness ? ' ' + p.thickness + 'mm' : '') + ' · ' + p.type; }
+function stat(v, k){ return '<div class="stat"><div class="v">' + esc(v) + '</div><div class="k">' + esc(k) + '</div></div>'; }
+
+function renderProfiles(){
+  const q = filter.q.trim().toLowerCase();
+  const m = machine();
+  let list = state.profiles.filter(p => {
+    if (!filter.allMachines && p.machineId !== m.id) return false;
+    if (q && !(p.material + ' ' + p.type + ' ' + (p.preset||'') + ' ' + (p.notes||'')).toLowerCase().includes(q)) return false;
+    if (filter.op === 'undialed') return !dialed(p);
+    if (filter.op === 'reference') return p.rating === 'reference';
+    if (filter.op !== 'all' && !(p.type||'').toLowerCase().includes(filter.op.toLowerCase())) return false;
+    return true;
+  });
+  list.sort((a,b) => (dialed(b)-dialed(a)) || a.material.localeCompare(b.material) || ((a.thickness||0)-(b.thickness||0)));
+
+  const grid = $('#profile-grid');
+  if (!list.length){
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><p>Nothing here yet for this machine. Add the material you\u2019re about to run, or check All machines.</p>' +
+      '<button class="btn" onclick="document.getElementById(\'add-profile\').click()">Add material</button></div>';
+  } else {
+    grid.innerHTML = list.map(p => {
+      const mm = state.machines.find(x => x.id === p.machineId);
+      const showSrc = mm && mm.sources.length > 1;
+      const showMach = filter.allMachines && mm;
+      const body = dialed(p)
+        ? '<div class="readout">' +
+            stat(p.power + '%', 'Power') +
+            stat(p.speed, 'Speed ' + (mm ? mm.unit : 'mm/s')) +
+            stat(p.passes || 1, 'Passes') +
+            (p.freq !== null ? stat(p.freq, 'Freq') : '') +
+            (p.focus !== null ? stat((p.focus > 0 ? '+' : '') + p.focus, 'Focus mm') : '') +
+          '</div>'
+        : '<div class="undialed"><b>Not dialed in.</b> Run a test grid on scrap.</div>';
+      return '<button class="card" data-id="' + p.id + '" data-rating="' + p.rating + '">' +
+        '<div class="card-top"><span class="card-mat">' + esc(p.material) + '</span>' +
+        '<span class="card-th">' + (p.thickness ? p.thickness + ' mm' : '—') + '</span></div>' +
+        '<div class="card-op">' + esc(p.type) + (p.preset ? ' \u00B7 ' + esc(p.preset) : '') +
+          (showSrc ? '<span class="src-badge">' + esc(p.source) + '</span>' : '') +
+          (showMach ? '<span class="src-badge" style="color:var(--kraft);border-color:var(--ash)">' + esc(mm.name) + '</span>' : '') +
+          (p.rating === 'reference' ? '<span class="src-badge" title="' + esc(p.origin || 'reference') + '">Unproven</span>' : '') +
+        '</div>' + body + '</button>';
+    }).join('');
+  }
+  const scope = filter.allMachines ? state.profiles : state.profiles.filter(p => p.machineId === m.id);
+  $('#count-line').textContent = scope.filter(dialed).length + ' of ' + scope.length + ' dialed in';
+  grid.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => editProfile(c.dataset.id)));
+}
+
+$('#search').addEventListener('input', e => { filter.q = e.target.value; renderProfiles(); });
+$('#op-filter').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  if (b.id === 'all-machines'){
+    filter.allMachines = !filter.allMachines;
+    b.setAttribute('aria-pressed', String(filter.allMachines));
+  } else {
+    filter.op = b.dataset.op;
+    $$('#op-filter .chip[data-op]').forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+  }
+  renderProfiles();
+});
+$('#add-profile').addEventListener('click', () => editProfile(null));
+
+function studioCard(p){
+  const mm = state.machines.find(x => x.id === p.machineId);
+  return [
+    'Machine Model: ' + (mm ? (mm.model || mm.name) : ''),
+    'Processing Module: ' + (p.module || 'Laser'),
+    'Laser Power: ' + ((sourceOf(p) || {}).watts || '') + 'W',
+    'Processing Mode: ' + (p.mode || ''),
+    'Processing Type: ' + (p.type || ''),
+    'Power(%): ' + (p.power != null ? p.power : ''),
+    'Pass: ' + (p.passes || 1),
+    'Speed(mm/s): ' + (p.speed != null ? p.speed : '')
+  ].join('\n');
+}
+
+function editProfile(id, preset){
+  const m = machine();
+  const p = id ? Object.assign({}, state.profiles.find(x => x.id === id), preset || {})
+               : Object.assign({ id:null, machineId:m.id, source:m.sources[0].name, preset:'', material:'', thickness:null,
+                                 type:CLASSES[m.sources[0].cls].types[0], module:MODULES[m.sources[0].cls],
+                                 mode:'Lifting Platform Process', power:null, speed:null, passes:1,
+                                 focus:null, air:'', freq:null, cautions:'', rating:'untested', hours:m.hours, notes:'' }, preset || {});
+  const pm = state.machines.find(x => x.id === p.machineId) || m;
+  const val = v => v === null || v === undefined ? '' : v;
+  const psrc = pm.sources.find(s => s.name === p.source) || pm.sources[0];
+  const types = CLASSES[psrc.cls].types;
+
+  openSheet(
+    '<div class="sheet-head"><h3>' + (id ? 'Edit setting' : 'New setting') + '</h3><button class="x" id="k-close">&times;</button></div>' +
+    '<datalist id="dl-type">' + types.map(t => '<option value="' + esc(t) + '">').join('') + '</datalist>' +
+    '<datalist id="dl-mode">' + MODES.map(t => '<option value="' + esc(t) + '">').join('') + '</datalist>' +
+    '<div class="form-grid">' +
+      f('Machine', '<select id="p-machine">' + state.machines.map(x => '<option value="' + x.id + '"' + (x.id===p.machineId?' selected':'') + '>' + esc(x.name) + '</option>').join('') + '</select>') +
+      f('Laser source', '<select id="p-source">' + opt(p.source, pm.sources.map(s=>s.name)) + '</select>') +
+      f('Material', '<input id="p-material" value="' + esc(p.material) + '" style="font-family:var(--body)" placeholder="Pine Ponderosa plywood">', true) +
+      f('Thickness mm', '<input id="p-thickness" type="number" step="0.1" value="' + val(p.thickness) + '">') +
+      f('Preset name', '<input id="p-preset" value="' + esc(p.preset||'') + '" style="font-family:var(--body)" placeholder="as named in Studio">') +
+      f('Processing Type', '<input id="p-type" list="dl-type" value="' + esc(p.type||'') + '" style="font-family:var(--body)">') +
+      f('Processing Mode', '<input id="p-mode" list="dl-mode" value="' + esc(p.mode||'') + '" style="font-family:var(--body)">') +
+      f('Processing Module', '<input id="p-module" value="' + esc(p.module||'Laser') + '" style="font-family:var(--body)">') +
+      f('Power(%)', '<input id="p-power" type="number" min="1" max="100" value="' + val(p.power) + '">') +
+      f('Speed(' + pm.unit + ')', '<input id="p-speed" type="number" step="0.1" value="' + val(p.speed) + '">') +
+      f('Pass', '<input id="p-passes" type="number" min="1" value="' + (p.passes || 1) + '">') +
+      f('Frequency kHz / PPI', '<input id="p-freq" type="number" step="0.1" value="' + val(p.freq) + '">') +
+      f('Focus offset mm', '<input id="p-focus" type="number" step="0.1" value="' + val(p.focus) + '" placeholder="0">') +
+      f('Air assist', '<select id="p-air">' + opt(p.air, ['','Off','Low','High']) + '</select>') +
+      f('Result', '<select id="p-rating">' + opt(p.rating, ['untested','reference','verified','marginal','fail']) + '</select>') +
+      f('Machine hours when tested', '<input id="p-hours" type="number" value="' + val(p.hours) + '">') +
+      f('Material cautions', '<input id="p-cautions" value="' + esc(p.cautions||'') + '" style="font-family:var(--body)" placeholder="Flammable, air assist on, odour protection">', true) +
+      f('Notes', '<textarea id="p-notes" placeholder="Kerf, charring, colour achieved, what failed…">' + esc(p.notes) + '</textarea>', true) +
+    '</div>' +
+    '<div class="sheet-actions"><button class="btn" id="k-save">Save</button>' +
+    '<button class="btn ghost" id="k-copy">Copy for Studio</button>' +
+    '<button class="btn ghost" id="k-inherit">Inherit from…</button>' +
+    (id ? '<button class="del" id="k-del">Delete</button>' : '') + '</div>'
+  );
+
+  function syncSource(){
+    const mm = state.machines.find(x => x.id === $('#p-machine').value);
+    $('#p-source').innerHTML = opt($('#p-source').value, mm.sources.map(s=>s.name));
+    const cls = (mm.sources.find(s=>s.name===$('#p-source').value) || mm.sources[0]).cls;
+    $('#dl-type').innerHTML = CLASSES[cls].types.map(t => '<option value="' + esc(t) + '">').join('');
+    $('#p-module').value = MODULES[cls];
+  }
+  $('#p-machine').addEventListener('change', syncSource);
+  $('#p-source').addEventListener('change', syncSource);
+  $('#k-close').onclick = closeSheet;
+  if (id) $('#k-del').onclick = () => {
+    state.profiles = state.profiles.filter(x => x.id !== id);
+    persist(); closeSheet(); renderProfiles(); toast('Deleted');
+  };
+  function gather(){
+    return {
+      id: p.id || uid(), machineId: $('#p-machine').value, source: $('#p-source').value,
+      preset: $('#p-preset').value.trim(), material: $('#p-material').value.trim(),
+      thickness: num($('#p-thickness').value), type: $('#p-type').value.trim(),
+      mode: $('#p-mode').value.trim(), module: $('#p-module').value.trim(),
+      power: num($('#p-power').value), speed: num($('#p-speed').value),
+      passes: num($('#p-passes').value) || 1, focus: num($('#p-focus').value),
+      air: $('#p-air').value, freq: num($('#p-freq').value),
+      cautions: $('#p-cautions').value.trim(), origin: p.origin || '',
+      rating: $('#p-rating').value, hours: num($('#p-hours').value),
+      notes: $('#p-notes').value.trim(), updated: new Date().toISOString()
+    };
+  }
+  $('#k-copy').onclick = () => {
+    const txt = studioCard(gather());
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(() => toast('Copied'), () => toast('Copy blocked — select it manually'));
+    } else { toast('Clipboard unavailable'); }
+  };
+  $('#k-inherit').onclick = () => {
+    const cur = gather();
+    const list = state.profiles.filter(x => dialed(x) && x.id !== cur.id);
+    if (!list.length){ toast('Nothing dialed in to inherit from yet'); return; }
+    list.sort((a,b) => (b.material === cur.material) - (a.material === cur.material));
+    openSheet(
+      '<div class="sheet-head"><h3>Inherit from a proven setting</h3><button class="x" id="i-close">&times;</button></div>' +
+      '<div class="form-grid">' +
+        f('Proven setting', '<select id="i-src">' + list.map(x => {
+            const mm = state.machines.find(y => y.id === x.machineId);
+            return '<option value="' + x.id + '">' + esc((mm ? mm.name + ' — ' : '') + label(x)) + '  (' + x.power + '% @ ' + x.speed + ')</option>';
+          }).join('') + '</select>', true) +
+        f('New thickness mm', '<input id="i-thick" type="number" step="0.1" value="' + (cur.thickness != null ? cur.thickness : '') + '">', true) +
+      '</div>' +
+      '<p class="note">Copies the proven numbers and scales them for thickness. The result is marked Unproven — it is where your next test grid should be centred, not a finished setting.</p>' +
+      '<div class="sheet-actions"><button class="btn" id="i-go">Apply</button><button class="btn ghost" id="i-back">Back</button></div>'
+    );
+    $('#i-close').onclick = closeSheet;
+    $('#i-back').onclick = () => editProfile(p.id, cur);
+    $('#i-go').onclick = () => {
+      const s = state.profiles.find(x => x.id === $('#i-src').value);
+      const t = num($('#i-thick').value);
+      const r = scaleFrom(s, t, (state.machines.find(x => x.id === s.machineId) || {}).hours, 0);
+      const merged = Object.assign({}, cur, {
+        thickness: t, power: r.power, speed: r.speed, passes: r.passes,
+        freq: cur.freq != null ? cur.freq : s.freq,
+        focus: cur.focus != null ? cur.focus : s.focus,
+        air: cur.air || s.air, rating: 'reference', origin: 'inherited from ' + label(s),
+        notes: (cur.notes ? cur.notes + '\n' : '') + 'Inherited from ' + label(s) + '.' + (r.notes.length ? ' ' + r.notes[0] : '')
+      });
+      if (!merged.material) merged.material = s.material;
+      if (!merged.type) merged.type = s.type;
+      editProfile(p.id, merged);
+      toast('Inherited — verify before you trust it');
+    };
+  };
+  $('#k-save').onclick = () => {
+    const rec = gather();
+    if (!rec.material){ $('#p-material').focus(); toast('Name the material'); return; }
+    const i = state.profiles.findIndex(x => x.id === rec.id);
+    if (i >= 0) state.profiles[i] = rec; else state.profiles.push(rec);
+    persist(); closeSheet(); renderProfiles(); toast('Saved');
+  };
+}
+
+/* ============================================================
+   TEST GRID
+   ============================================================ */
+let gridType = null;
+function activeSource(){
+  const m = machine();
+  return m.sources.find(s => s.name === $('#g-source').value) || m.sources[0];
+}
+function renderGridSource(){
+  const m = machine();
+  const cur = $('#g-source').value;
+  $('#g-source').innerHTML = m.sources.map(s =>
+    '<option value="' + esc(s.name) + '">' + esc(s.name) + ' — ' + s.watts + ' W ' + CLASSES[s.cls].label + '</option>').join('');
+  if (m.sources.some(s => s.name === cur)) $('#g-source').value = cur;
+  const cls = CLASSES[activeSource().cls];
+  $('#g-presets').innerHTML = cls.types.map(o =>
+    '<button class="chip" data-preset="' + esc(o) + '">' + esc(o.replace(' Engraving','')) + '</button>').join('');
+}
+$('#g-source').addEventListener('change', () => { renderGridSource(); drawGrid(); });
+$('#g-presets').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  const cls = CLASSES[activeSource().cls];
+  const r = cls.ranges[b.dataset.preset]; if (!r) return;
+  $$('#g-presets .chip').forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+  $('#g-pmin').value = r.p[0]; $('#g-pmax').value = r.p[1];
+  $('#g-smin').value = r.s[0]; $('#g-smax').value = r.s[1];
+  $('#g-mode').value = /fill/i.test(b.dataset.preset) ? 'fill' : 'outline';
+  gridType = b.dataset.preset;
+  const m = machine();
+  if (m.bedW < 200){ $('#g-cell').value = 6; $('#g-gap').value = 3; }
+  drawGrid();
+});
+
+function gridConfig(){
+  const c = {
+    pmin: num($('#g-pmin').value) || 10, pmax: num($('#g-pmax').value) || 90,
+    smin: num($('#g-smin').value) || 5,  smax: num($('#g-smax').value) || 40,
+    rows: Math.max(2, Math.min(12, Math.round(num($('#g-rows').value) || 5))),
+    cols: Math.max(2, Math.min(12, Math.round(num($('#g-cols').value) || 5))),
+    cell: num($('#g-cell').value) || 10, gap: num($('#g-gap').value) || 4,
+    mode: $('#g-mode').value, title: $('#g-title').value
+  };
+  c.powers = steps(c.pmin, c.pmax, c.rows);
+  c.speeds = steps(c.smin, c.smax, c.cols);
+  return c;
+}
+function steps(a, b, n){
+  const out = [];
+  for (let i = 0; i < n; i++) out.push(Math.round((a + (b - a) * (n === 1 ? 0 : i / (n - 1))) * 10) / 10);
+  return out;
+}
+function buildSVG(c, forExport){
+  const ML = 15, MT = 16, MR = 4, MB = 5;
+  const W = ML + c.cols * c.cell + (c.cols - 1) * c.gap + MR;
+  const H = MT + c.rows * c.cell + (c.rows - 1) * c.gap + MB;
+  const ink   = forExport ? '#000' : '#F2E7D5';
+  const faint = forExport ? '#000' : '#A99178';
+  let s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + 'mm" height="' + H + 'mm" viewBox="0 0 ' + W + ' ' + H + '">';
+  s += '<text x="' + ML + '" y="5" font-family="monospace" font-size="3.6" fill="' + ink + '">' + esc(c.title || 'test grid') + '</text>';
+  s += '<text x="' + ML + '" y="9.6" font-family="monospace" font-size="2.6" fill="' + faint + '">speed ' + unit() + ' across / power % down</text>';
+  c.speeds.forEach((sp, j) => {
+    const x = ML + j * (c.cell + c.gap) + c.cell / 2;
+    s += '<text x="' + x + '" y="' + (MT - 1.6) + '" font-family="monospace" font-size="2.8" text-anchor="middle" fill="' + faint + '">' + sp + '</text>';
+  });
+  c.powers.forEach((pw, i) => {
+    const y = MT + i * (c.cell + c.gap) + c.cell / 2 + 1;
+    s += '<text x="' + (ML - 2) + '" y="' + y + '" font-family="monospace" font-size="2.8" text-anchor="end" fill="' + faint + '">' + pw + '</text>';
+    c.speeds.forEach((sp, j) => {
+      const x = ML + j * (c.cell + c.gap), yy = MT + i * (c.cell + c.gap);
+      if (forExport){
+        s += c.mode === 'fill'
+          ? '<rect x="' + x + '" y="' + yy + '" width="' + c.cell + '" height="' + c.cell + '" fill="#000"/>'
+          : '<rect x="' + x + '" y="' + yy + '" width="' + c.cell + '" height="' + c.cell + '" fill="none" stroke="#000" stroke-width="0.1"/>';
+      } else {
+        const heat = Math.max(.06, Math.min(1, (pw / 100) / Math.max(.2, sp / c.smax)));
+        s += '<rect x="' + x + '" y="' + yy + '" width="' + c.cell + '" height="' + c.cell + '" rx="0.4" fill="#FF7A3D" fill-opacity="' + heat.toFixed(3) + '" stroke="#3A2E24" stroke-width="0.15"/>';
+      }
+    });
+  });
+  return s + '</svg>';
+}
+function drawGrid(){
+  const c = gridConfig(), m = machine();
+  const W = 15 + c.cols * c.cell + (c.cols - 1) * c.gap + 4;
+  const H = 16 + c.rows * c.cell + (c.rows - 1) * c.gap + 5;
+  const over = W > m.bedW || H > m.bedH;
+  $('#g-preview').innerHTML = buildSVG(c, false) +
+    '<p class="note" style="margin-top:12px' + (over ? ';border-left-color:var(--ember);color:var(--ember)' : '') + '">' +
+    'Sheet is ' + Math.round(W) + '\u00D7' + Math.round(H) + ' mm' +
+    (over ? ' — too big for the ' + m.bedW + '\u00D7' + m.bedH + ' mm bed on the ' + esc(m.name) + '. Shrink the cells or drop a step.'
+          : ' \u00B7 fits the ' + m.bedW + '\u00D7' + m.bedH + ' mm bed.') + '</p>';
+}
+['#g-pmin','#g-pmax','#g-smin','#g-smax','#g-rows','#g-cols','#g-cell','#g-gap','#g-mode','#g-title']
+  .forEach(id => $(id).addEventListener('input', drawGrid));
+
+$('#g-download').addEventListener('click', () => {
+  const c = gridConfig();
+  const blob = new Blob([buildSVG(c, true)], { type:'image/svg+xml' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = (c.title || 'test-grid').replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '-grid.svg';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('SVG downloaded');
+});
+$('#g-save').addEventListener('click', () => {
+  const c = gridConfig(), cells = [];
+  c.powers.forEach(pw => c.speeds.forEach(sp => cells.push(pw + '|' + sp)));
+  openSheet(
+    '<div class="sheet-head"><h3>Save the winning cell</h3><button class="x" id="c-close">&times;</button></div>' +
+    '<div class="field" style="margin-bottom:14px"><label>Cell that won</label><select id="c-cell">' +
+      cells.map(v => { const a = v.split('|'); return '<option value="' + v + '">' + a[0] + '% @ ' + a[1] + ' ' + unit() + '</option>'; }).join('') +
+    '</select></div>' +
+    '<p class="note">Opens a new setting pre-filled with that cell on ' + esc(machine().name) + ' / ' + esc(activeSource().name) + '.</p>' +
+    '<div class="sheet-actions"><button class="btn" id="c-go">Continue</button><button class="btn ghost" id="c-cancel">Cancel</button></div>'
+  );
+  $('#c-close').onclick = $('#c-cancel').onclick = closeSheet;
+  $('#c-go').onclick = () => {
+    const parts = $('#c-cell').value.split('|').map(Number);
+    const t = (c.title || '').match(/([\d.]+)\s*mm/);
+    const cls = CLASSES[activeSource().cls];
+    editProfile(null, {
+      machineId: machine().id, source: activeSource().name,
+      material: (c.title || '').replace(/[\d.]+\s*mm/i, '').trim(),
+      thickness: t ? parseFloat(t[1]) : null,
+      type: gridType || (c.mode === 'outline' ? cls.types[0] : cls.types[cls.types.length - 1]),
+      module: MODULES[activeSource().cls], mode: 'Lifting Platform Process',
+      power: parts[0], speed: parts[1], rating: 'verified', hours: machine().hours
+    });
+  };
+});
+
+/* ============================================================
+   RUN LOG
+   ============================================================ */
+function renderLog(){
+  const pick = $('#drift-pick');
+  const keys = Array.from(new Set(state.profiles.filter(dialed).map(p => p.material + ' · ' + p.type)));
+  const cur = pick.value;
+  pick.innerHTML = keys.length ? keys.map(k => '<option>' + esc(k) + '</option>').join('') : '<option value="">—</option>';
+  if (keys.indexOf(cur) >= 0) pick.value = cur;
+  renderDrift();
+
+  const list = $('#log-list');
+  if (!state.runs.length){
+    list.innerHTML = '<div class="empty"><p>No runs logged. The log earns its keep after about a dozen entries — that\u2019s when drift becomes visible.</p>' +
+      '<button class="btn" onclick="document.getElementById(\'add-run\').click()">Log a run</button></div>';
+    return;
+  }
+  list.innerHTML = state.runs.slice().sort((a,b) => String(b.date).localeCompare(String(a.date))).map(r =>
+    '<div class="entry">' +
+      '<div class="when">' + esc(r.date) + '<br><span style="opacity:.65">' + (r.hours != null ? r.hours + ' h' : '') + '</span></div>' +
+      '<div class="what"><b>' + esc(r.name) + '</b><div class="nums">' +
+        (r.machine ? esc(r.machine) + ' · ' : '') +
+        (r.power != null ? r.power + '% @ ' + r.speed : '') +
+        (r.notes ? ' — ' + esc(r.notes) : '') + '</div></div>' +
+      '<span class="badge ' + r.outcome + '">' + r.outcome + '</span>' +
+      '<button class="btn ghost sm" data-run="' + r.id + '">Remove</button>' +
+    '</div>'
+  ).join('');
+  list.querySelectorAll('[data-run]').forEach(b => b.addEventListener('click', () => {
+    state.runs = state.runs.filter(x => x.id !== b.dataset.run);
+    persist(); renderLog();
+  }));
+}
+$('#drift-pick').addEventListener('change', renderDrift);
+
+function renderDrift(){
+  const key = $('#drift-pick').value;
+  const pts = state.runs.filter(r => r.name === key && r.hours != null && r.power != null).sort((a,b) => a.hours - b.hours);
+  const body = $('#drift-body');
+  if (pts.length < 2){
+    body.innerHTML = '<p class="undialed">Two logged runs at different machine hours will draw a line here.</p>';
+    return;
+  }
+  const W = 600, H = 120, P = 24;
+  const hs = pts.map(p => p.hours), ps = pts.map(p => p.power);
+  const h0 = Math.min.apply(null, hs), h1 = Math.max.apply(null, hs);
+  const p0 = Math.min.apply(null, ps) - 5, p1 = Math.max.apply(null, ps) + 5;
+  const X = h => P + (W - P * 2) * (h1 === h0 ? .5 : (h - h0) / (h1 - h0));
+  const Y = p => H - P - (H - P * 2) * (p1 === p0 ? .5 : (p - p0) / (p1 - p0));
+  body.innerHTML =
+    '<svg class="drift" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' +
+      '<polyline points="' + pts.map(p => X(p.hours).toFixed(1) + ',' + Y(p.power).toFixed(1)).join(' ') + '" fill="none" stroke="#C77DFF" stroke-width="2"/>' +
+      pts.map(p => '<circle cx="' + X(p.hours) + '" cy="' + Y(p.power) + '" r="3.5" fill="#FF7A3D"/>').join('') +
+    '</svg>' +
+    '<p class="note" style="margin-top:6px">' + Math.round(h0) + ' h → ' + Math.round(h1) + ' h · power ' +
+    pts[0].power + '% → ' + pts[pts.length-1].power + '%. Rising power at steady results usually means a dirty lens first, a tired source second.</p>';
+}
+
+$('#add-run').addEventListener('click', () => {
+  const opts = state.profiles.map(p => {
+    const mm = state.machines.find(x => x.id === p.machineId);
+    return '<option value="' + p.id + '">' + esc((mm ? mm.name + ' — ' : '') + label(p)) + '</option>';
+  }).join('');
+  openSheet(
+    '<div class="sheet-head"><h3>Log a run</h3><button class="x" id="r-close">&times;</button></div>' +
+    '<div class="form-grid">' +
+      f('Setting used', '<select id="r-profile">' + opts + '</select>', true) +
+      f('Date', '<input id="r-date" type="date" value="' + new Date().toISOString().slice(0,10) + '">') +
+      f('Machine hours', '<input id="r-hours" type="number">') +
+      f('Power %', '<input id="r-power" type="number">') +
+      f('Speed', '<input id="r-speed" type="number" step="0.1">') +
+      f('Outcome', '<select id="r-outcome"><option value="verified">Clean</option><option value="marginal">Marginal</option><option value="fail">Failed</option></select>') +
+      f('Notes', '<textarea id="r-notes" placeholder="Charred edge, needed a second pass…"></textarea>', true) +
+    '</div>' +
+    '<div class="sheet-actions"><button class="btn" id="r-save">Log it</button><button class="btn ghost" id="r-cancel">Cancel</button></div>'
+  );
+  const fill = () => {
+    const p = state.profiles.find(x => x.id === $('#r-profile').value);
+    if (!p) return;
+    const mm = state.machines.find(x => x.id === p.machineId);
+    $('#r-hours').value = mm ? mm.hours : 0;
+    if (dialed(p)){ $('#r-power').value = p.power; $('#r-speed').value = p.speed; }
+  };
+  fill();
+  $('#r-profile').addEventListener('change', fill);
+  $('#r-close').onclick = $('#r-cancel').onclick = closeSheet;
+  $('#r-save').onclick = () => {
+    const p = state.profiles.find(x => x.id === $('#r-profile').value);
+    const mm = p ? state.machines.find(x => x.id === p.machineId) : null;
+    state.runs.push({
+      id: uid(), profileId: p ? p.id : null,
+      name: p ? p.material + ' · ' + p.type : 'Unknown',
+      machine: mm ? mm.name : '',
+      date: $('#r-date').value, hours: num($('#r-hours').value),
+      power: num($('#r-power').value), speed: num($('#r-speed').value),
+      outcome: $('#r-outcome').value, notes: $('#r-notes').value.trim()
+    });
+    persist(); closeSheet(); renderLog(); toast('Logged');
+  };
+});
+
+/* ============================================================
+   SCALE
+   ============================================================ */
+function renderScaleInputs(){
+  const m = machine();
+  const list = state.profiles.filter(p => p.machineId === m.id && dialed(p));
+  const sel = $('#s-profile');
+  sel.innerHTML = list.length
+    ? list.map(p => '<option value="' + p.id + '">' + esc(label(p)) + '</option>').join('')
+    : '<option value="">No dialed-in settings on ' + esc(m.name) + '</option>';
+  $('#s-hours').value = m.hours;
+  computeScale();
+}
+['#s-profile','#s-thick','#s-hours','#s-derate'].forEach(id => $(id).addEventListener('input', computeScale));
+
+function scaleFrom(p, t1, hours, derate){
+  const src = sourceOf(p);
+  let power = p.power, speed = p.speed, passes = p.passes || 1;
+  const notes = [];
+  if (isCut(p.type) && p.thickness && t1 && t1 !== p.thickness){
+    const factor = Math.pow(t1 / p.thickness, 1.3);
+    const headroom = Math.max(1, Math.min(factor, 85 / p.power));
+    power = Math.round(p.power * headroom);
+    speed = Math.round((p.speed / (factor / headroom)) * 10) / 10;
+    const floor = src && src.cls === 'diode' ? 1 : 4;
+    if (speed < floor){
+      passes = Math.max(1, Math.ceil(passes * (floor / speed)));
+      speed = floor;
+      notes.push('Speed hit a workable floor, so the extra energy went into passes. Several slower passes beat one scorching pass on thick stock.');
+    }
+    notes.push('Cut energy scaled by thickness ratio ^1.3 — an empirical curve, not a physical law.');
+  } else if (!isCut(p.type)){
+    notes.push('Engraving and marking barely track stock thickness, so only hour compensation was applied.');
+  } else {
+    notes.push('No thickness on the source setting, so nothing was scaled for stock.');
+  }
+  const dh = (hours || 0) - (p.hours != null ? p.hours : (hours || 0));
+  if (derate && dh > 0){
+    const bump = 1 + (derate / 100) * (dh / 100);
+    power = Math.round(power * bump);
+    notes.push('Added ' + Math.round((bump - 1) * 100) + '% power for ' + Math.round(dh) + ' hours of use since that setting was proven.');
+  }
+  let capped = false;
+  if (power > 95){ power = 95; capped = true; }
+  return { power:power, speed:speed, passes:passes, notes:notes, capped:capped };
+}
+
+function computeScale(){
+  const p = state.profiles.find(x => x.id === $('#s-profile').value);
+  const out = $('#s-out');
+  if (!p){
+    out.innerHTML = '<h3>Result</h3><p class="undialed">Dial in one setting on this machine first — the estimator only moves a number you already trust.</p>';
+    return;
+  }
+  const t1 = num($('#s-thick').value), hours = num($('#s-hours').value) || 0, derate = num($('#s-derate').value) || 0;
+  const src = sourceOf(p);
+  const r = scaleFrom(p, t1, hours, derate);
+  const warn = r.capped
+    ? '<p class="note" style="border-left-color:var(--ember);color:var(--ember)">Capped at 95%. You are out of power headroom on the ' +
+      esc(src ? src.watts + ' W ' + CLASSES[src.cls].label : 'source') +
+      ' — add a pass, slow down, or move the job to another machine.</p>' : '';
+  out.innerHTML =
+    '<h3>Starting point</h3>' +
+    '<div class="readout" style="margin-bottom:16px">' +
+      stat(r.power + '%', 'Power') + stat(r.speed, 'Speed ' + unit()) + stat(r.passes, 'Pass') +
+    '</div>' + warn +
+    r.notes.map(n => '<p class="note">' + n + '</p>').join('') +
+    '<p class="note" style="border-left-color:var(--ember)">Centre a test grid on these numbers before you cut anything you care about.</p>';
+}
+
+
+/* ============================================================
+   IMPORT FROM STUDIO
+   xTool has not published a schema, so rather than assume one this
+   walks the whole file and keeps any object that carries both a
+   power and a speed. Material name and thickness are inherited from
+   whichever ancestor object carried them.
+   ============================================================ */
+const RX = {
+  power:  [/^power\s*\(?%?\)?$/i, /percent/i, /^pwr$/i, /power/i],
+  speed:  [/^speed\s*\(?mm\/?s?\)?$/i, /^spd$/i, /speed/i],
+  pass:   [/^pass(es|num|count)?$/i, /pass/i],
+  name:   [/^(material|materialname|name|title)$/i, /material.*name/i, /name/i],
+  thick:  [/^thick(ness)?$/i, /thickness/i],
+  type:   [/^(processingtype|process_type|type|mode)$/i, /processing.?type/i],
+  freq:   [/^(frequency|freq|ppi|pulse)$/i, /frequenc/i],
+  preset: [/^(presetname|preset|paramname|parametername|label)$/i]
+};
+const SKIP_POWER = /laser.?power|max.?power|watt|rated/i;
+const SKIP_NAME  = /preset|param|process|user|account|project|folder|group|layer|colou?r|file|device|machine/i;
+
+function pick(obj, keys, rules, skip){
+  for (let r = 0; r < rules.length; r++){
+    for (let i = 0; i < keys.length; i++){
+      if (skip && skip.test(keys[i])) continue;
+      if (rules[r].test(keys[i])) return keys[i];
+    }
+  }
+  return null;
+}
+function harvest(node, ctx, out, depth){
+  if (!node || depth > 12) return;
+  if (Array.isArray(node)){ node.forEach(n => harvest(n, ctx, out, depth + 1)); return; }
+  if (typeof node !== 'object') return;
+  const keys = Object.keys(node);
+
+  // Is this object itself a parameter row? Decide first — a "name" on a
+  // parameter row is the preset name, not the material.
+  const kPower = pick(node, keys, RX.power, SKIP_POWER);
+  const kSpeed = pick(node, keys, RX.speed);
+  const leaf = !!(kPower && kSpeed && num(node[kPower]) !== null && num(node[kSpeed]) !== null);
+
+  const next = { name: ctx.name, thick: ctx.thick, preset: ctx.preset };
+  const kThick = pick(node, keys, RX.thick);
+  if (kThick && num(node[kThick]) !== null) next.thick = num(node[kThick]);
+  if (!leaf){
+    const kName = pick(node, keys, RX.name, SKIP_NAME);
+    if (kName && typeof node[kName] === 'string' && node[kName].trim()) next.name = node[kName].trim();
+  }
+
+  if (leaf){
+    const kPass = pick(node, keys, RX.pass);
+    const kType = pick(node, keys, RX.type);
+    const kFreq = pick(node, keys, RX.freq);
+    const kPre  = pick(node, keys, RX.preset) || pick(node, keys, RX.name);
+    out.push({
+      material: next.name || 'Unnamed material',
+      thickness: next.thick,
+      type: (kType && typeof node[kType] === 'string') ? node[kType] : '',
+      preset: (kPre && typeof node[kPre] === 'string') ? node[kPre] : (next.preset || ''),
+      power: num(node[kPower]), speed: num(node[kSpeed]),
+      passes: kPass ? (num(node[kPass]) || 1) : 1,
+      freq: kFreq ? num(node[kFreq]) : null
+    });
+  }
+  keys.forEach(k => harvest(node[k], next, out, depth + 1));
+}
+function dedupe(rows){
+  const seen = {}, out = [];
+  rows.forEach(r => {
+    const k = [r.material, r.thickness, r.type, r.power, r.speed, r.passes].join('|');
+    if (!seen[k]){ seen[k] = 1; out.push(r); }
+  });
+  return out;
+}
+
+$('#studio-btn').addEventListener('click', () => $('#studio-file').click());
+$('#studio-file').addEventListener('change', e => {
+  const file = e.target.files[0]; if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    let data;
+    try { data = JSON.parse(rd.result); }
+    catch (err){ toast('That file is not valid JSON'); return; }
+    const found = [];
+    harvest(data, {}, found, 0);
+    const rows = dedupe(found);
+    if (!rows.length){
+      openSheet(
+        '<div class="sheet-head"><h3>Nothing recognised</h3><button class="x" id="n-close">&times;</button></div>' +
+        '<p class="sub">No entry in that file carried both a power and a speed value, so there was nothing safe to import.</p>' +
+        '<p class="note">Top-level keys found: ' + esc(Object.keys(data || {}).slice(0, 25).join(', ') || '(none)') + '</p>' +
+        '<p class="note">Send those key names along and the reader can be taught this layout.</p>' +
+        '<div class="sheet-actions"><button class="btn" id="n-ok">Close</button></div>'
+      );
+      $('#n-close').onclick = $('#n-ok').onclick = closeSheet;
+      return;
+    }
+    showImport(rows);
+  };
+  rd.readAsText(file);
+  e.target.value = '';
+});
+
+function showImport(rows){
+  const m = machine();
+  openSheet(
+    '<div class="sheet-head"><h3>Import ' + rows.length + ' setting' + (rows.length === 1 ? '' : 's') + '</h3><button class="x" id="j-close">&times;</button></div>' +
+    '<div class="form-grid">' +
+      f('Into machine', '<select id="j-machine">' + state.machines.map(x => '<option value="' + x.id + '"' + (x.id===m.id?' selected':'') + '>' + esc(x.name) + '</option>').join('') + '</select>') +
+      f('Laser source', '<select id="j-source">' + opt(m.sources[0].name, m.sources.map(s=>s.name)) + '</select>') +
+      f('Where these came from', '<select id="j-origin">' +
+        opt('xTool official', ['xTool official','Another maker','My own export']) + '</select>', true) +
+    '</div>' +
+    '<div class="imp-scroll" style="margin-top:14px"><table class="imp-table"><thead><tr>' +
+      '<th>Material</th><th>mm</th><th>Type</th><th>Pwr</th><th>Speed</th><th>Pass</th></tr></thead><tbody>' +
+      rows.slice(0, 200).map(r => '<tr><td>' + esc(r.material) + '</td><td>' + (r.thickness != null ? r.thickness : '—') +
+        '</td><td>' + esc(r.type || '—') + '</td><td>' + r.power + '</td><td>' + r.speed + '</td><td>' + r.passes + '</td></tr>').join('') +
+    '</tbody></table></div>' +
+    (rows.length > 200 ? '<p class="note">Showing the first 200. All ' + rows.length + ' will import.</p>' : '') +
+    '<p class="note">These land marked Unproven. They are someone else\u2019s machine, tube, and stock — good starting points, not verified settings. Run one and mark it Clean to promote it.</p>' +
+    '<div class="sheet-actions"><button class="btn" id="j-go">Import</button><button class="btn ghost" id="j-cancel">Cancel</button></div>'
+  );
+  $('#j-close').onclick = $('#j-cancel').onclick = closeSheet;
+  $('#j-machine').addEventListener('change', () => {
+    const mm = state.machines.find(x => x.id === $('#j-machine').value);
+    $('#j-source').innerHTML = opt(mm.sources[0].name, mm.sources.map(s=>s.name));
+  });
+  $('#j-go').onclick = () => {
+    const mid = $('#j-machine').value, sname = $('#j-source').value, origin = $('#j-origin').value;
+    const mm = state.machines.find(x => x.id === mid);
+    const cls = (mm.sources.find(s => s.name === sname) || mm.sources[0]).cls;
+    const have = {};
+    state.profiles.forEach(p => { have[[p.machineId, p.material, p.thickness, p.type, p.power, p.speed].join('|')] = 1; });
+    let added = 0, skipped = 0;
+    rows.forEach(r => {
+      const type = r.type || (isCut(r.type) ? 'Cut' : CLASSES[cls].types[0]);
+      const key = [mid, r.material, r.thickness, type, r.power, r.speed].join('|');
+      if (have[key]){ skipped++; return; }
+      have[key] = 1; added++;
+      state.profiles.push({
+        id: uid(), machineId: mid, source: sname, preset: r.preset || '',
+        material: r.material, thickness: r.thickness, type: type,
+        module: MODULES[cls], mode: 'Lifting Platform Process',
+        power: r.power, speed: r.speed, passes: r.passes, focus: null, air: '', freq: r.freq,
+        cautions: '', rating: 'reference', origin: origin, hours: null,
+        notes: 'Imported from ' + origin + '.', updated: new Date().toISOString()
+      });
+    });
+    persist(); closeSheet(); renderProfiles();
+    toast(added + ' imported' + (skipped ? ', ' + skipped + ' already had' : ''));
+  };
+}
+
+/* ============================================================
+   BACKUP
+   ============================================================ */
+$('#export').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type:'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'settings-book-' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('Backup downloaded');
+});
+$('#import-btn').addEventListener('click', () => $('#import-file').click());
+$('#import-file').addEventListener('change', e => {
+  const file = e.target.files[0]; if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try{
+      const data = JSON.parse(rd.result);
+      if (!data.profiles) throw 0;
+      state = migrate(data);
+      persist(); boot(); toast('Backup restored');
+    }catch(err){ toast('That file is not a Settings Book backup'); }
+  };
+  rd.readAsText(file);
+  e.target.value = '';
+});
+
+/* ---------- migration from the single-machine version ---------- */
+function sourceOfIn(st, p){
+  const m = st.machines.find(x => x.id === p.machineId);
+  return m ? (m.sources.find(s => s.name === p.source) || m.sources[0]) : null;
+}
+function migrate(saved){
+  if (!saved) return null;
+  if (saved.machines && saved.machines.length){
+    saved.machines.forEach(m => { if (!m.model) m.model = m.name.replace(/^xTool\s*/i, ''); });
+    saved.profiles = (saved.profiles || []).map(q => {
+      if (!q.type && q.operation) q.type = { Cut:'Cut', Score:'Vector Engraving', Engrave:'Fill Engraving', Mark:'Fill Engraving' }[q.operation] || q.operation;
+      delete q.operation;
+      if (!q.module) q.module = MODULES[(sourceOfIn(saved, q) || {}).cls] || 'Laser';
+      if (!q.mode) q.mode = 'Lifting Platform Process';
+      return q;
+    });
+    return saved;
+  }
+  const base = seed();
+  if (saved.machine){
+    Object.assign(base.machines[0], {
+      name: saved.machine.name || base.machines[0].name,
+      unit: saved.machine.unit || 'mm/s',
+      bedW: saved.machine.bedW || base.machines[0].bedW,
+      bedH: saved.machine.bedH || base.machines[0].bedH,
+      hours: saved.machine.hours || 0,
+      tubeLife: saved.machine.tubeLife || 10000
+    });
+    if (saved.machine.maxPower) base.machines[0].sources[0].watts = saved.machine.maxPower;
+  }
+  base.profiles = (saved.profiles || []).map(p => {
+    const q = Object.assign({ machineId:'m-p3', source:'CO2' }, p);
+    if (!q.type && q.operation) q.type = { Cut:'Cut', Score:'Vector Engraving', Engrave:'Fill Engraving', Mark:'Fill Engraving' }[q.operation] || q.operation;
+    delete q.operation;
+    if (!q.module) q.module = MODULES[(sourceOfIn(base, q) || {}).cls] || 'Laser';
+    if (!q.mode) q.mode = 'Lifting Platform Process';
+    return q;
+  });
+  base.runs = saved.runs || [];
+  return base;
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+function boot(){
+  renderMachine();
+  renderProfiles();
+  renderGridSource();
+  drawGrid();
+}
+(async function init(){
+  let saved = await loadState();
+  if (!saved){
+    const legacy = await loadLegacy();
+    if (legacy){ saved = migrate(legacy); if (saved) persist(); }
+  }
+  if (saved && saved.profiles) state = migrate(saved);
+  boot();
+})();
+
+})();
+
+</script>
+</body>
+</html>
